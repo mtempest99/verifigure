@@ -1,0 +1,56 @@
+{
+  "name": "verifigure",
+  "version": "0.1.0",
+  "description": "Deterministic checks that the figures an LLM extracted from a financial document actually appear in it. TypeScript, zero dependencies, finance-scale-aware.",
+  "keywords": [
+    "finance",
+    "earnings",
+    "llm",
+    "hallucination",
+    "verification",
+    "grounding",
+    "fact-checking",
+    "financial-data"
+  ],
+  "license": "MIT",
+  "author": "Mark Tempest",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mtempest99/verifigure.git"
+  },
+  "homepage": "https://github.com/mtempest99/verifigure#readme",
+  "bugs": {
+    "url": "https://github.com/mtempest99/verifigure/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "doctest:generate": "node scripts/doctest.mjs",
+    "typecheck": "node scripts/doctest.mjs && tsc --noEmit",
+    "test": "node scripts/doctest.mjs && vitest run",
+    "examples": "tsx examples/scale-slip.ts && tsx examples/income-statement.ts && tsx examples/preflight.ts && tsx examples/guardrail.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
